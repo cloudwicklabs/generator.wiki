@@ -59,23 +59,23 @@ Examples:
 4. To generate `100M` events to `/tmp/` concurrently using 5 threads
 
     ```
-    bin/generator odvs --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadCount 5
+    bin/generator odvs --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadsCount 5
     ```
 
 5. To generate `100M` events to `/tmp/` concurrently using 5 threads and customer data set size of 100M
 
     ```
-    bin/generator odvs --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadCount 5 --customersDataSetSize 100000000
+    bin/generator odvs --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadsCount 5 --customersDataSetSize 100000000
     ```
 
 6. To generate `100M` events to `/tmp/` concurrently using 5 threads in 'csv' format
 
     ```
-    bin/generator odvs --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadCount 5 --fileFormat csv
+    bin/generator odvs --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadsCount 5 --fileFormat csv
     ```
 
 7. To generate `100M` events to `/tmp/` concurrently using 5 threads in 'avro' format
 
     ```
-    bin/generator odvs --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadCount 5 --fileFormat avro
+    bin/generator odvs --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadsCount 5 --fileFormat avro
     ```
