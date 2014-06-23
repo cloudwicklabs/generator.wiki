@@ -58,17 +58,17 @@ Examples:
 4. To generate `100M` events to `/tmp/` concurrently using 5 threads
 
     ```
-    bin/generator osge --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadCount 5
+    bin/generator osge --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadsCount 5
     ```
 
 5. To generate `100M` events to `/tmp/` concurrently using 5 threads in 'csv' format
 
     ```
-    bin/generator osge --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadCount 5 --fileFormat csv
+    bin/generator osge --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadsCount 5 --fileFormat csv
     ```
 
 6. To generate `100M` events to `/tmp/` concurrently using 5 threads in 'avro' format
 
     ```
-    bin/generator osge --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadCount 5 --fileFormat avro
+    bin/generator osge --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadsCount 5 --fileFormat avro
     ```
