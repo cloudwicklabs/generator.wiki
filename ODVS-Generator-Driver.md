@@ -16,6 +16,7 @@ Usage: generator [options]
 		tsv - string formatted by tabs in between columns
 		csv - string formatted by commas in between columns
 		avro - string formatted using avro serialization
+
   -s <value> | --fileRollSize <value>
         size of the file to rollin bytes, defaults to: Int.MaxValue (don't roll files)
   -p <value> | --filePath <value>
@@ -26,6 +27,8 @@ Usage: generator [options]
         total number of customers data set to build, default: 100000L
   -m | --multiTable
         generate data as multi tables format, default: false
+  -d | --dumpCustomers
+        whether to dump customers to a file
   -b <value> | --flushBatch <value>
         number of events to flush to file at a single time, defaults to: 10000
   -t <value> | --threadsCount <value>
@@ -59,23 +62,23 @@ Examples:
 4. To generate `100M` events to `/tmp/` concurrently using 5 threads
 
     ```
-    bin/generator odvs --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadsCount 5
+    bin/generator odvs --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadCount 5
     ```
 
 5. To generate `100M` events to `/tmp/` concurrently using 5 threads and customer data set size of 100M
 
     ```
-    bin/generator odvs --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadsCount 5 --customersDataSetSize 100000000
+    bin/generator odvs --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadCount 5 --customersDataSetSize 100000000
     ```
 
 6. To generate `100M` events to `/tmp/` concurrently using 5 threads in 'csv' format
 
     ```
-    bin/generator odvs --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadsCount 5 --fileFormat csv
+    bin/generator odvs --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadCount 5 --fileFormat csv
     ```
 
 7. To generate `100M` events to `/tmp/` concurrently using 5 threads in 'avro' format
 
     ```
-    bin/generator odvs --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadsCount 5 --fileFormat avro
+    bin/generator odvs --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadCount 5 --fileFormat avro
     ```
