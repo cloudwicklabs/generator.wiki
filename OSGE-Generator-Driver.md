@@ -8,29 +8,31 @@ bin/generator osge --help
 OSGE Generator
 Usage: generator [options]
 
-  --eventsPerSec <value>
+  -e <value> | --eventsPerSec <value>
         number of events to generate per sec, use this to throttle the generator
-  -f <value> | --fileFormat <value>
+  -o <value> | --outputFormat <value>
         format of the string to write to the file defaults to: 'tsv'
 	 where,
 		tsv - string formatted by tabs in between columns
 		csv - string formatted by commas in between columns
 		avro - string formatted using avro serialization
 
-  -s <value> | --fileRollSize <value>
-        size of the file to roll in bytes, defaults to: Int.MaxValue (don't roll files)
+  -r <value> | --fileRollSize <value>
+        size of the file to roll in bytes, defaults to: Int.MaxValue (~2GB)
   -p <value> | --filePath <value>
         path of the file where the data should be generated, defaults to: '/tmp'
-  -e <value> | --totalEvents <value>
+  -t <value> | --totalEvents <value>
         total number of events to generate, default: 1000
   -m | --multiTable
         generate data as multi tables format, default: false
   -b <value> | --flushBatch <value>
         number of events to flush to file at a single time, defaults to: 10000
-  -t <value> | --threadsCount <value>
+  --threadsCount <value>
         number of threads to use for write and read operations, defaults to: 1
-  -p <value> | --threadPoolSize <value>
+  --threadPoolSize <value>
         size of the thread pool, defaults to: 10
+  --loggingLevel <value>
+        Logging level to set, defaults to: INFO
   --help
         prints this usage text
 ```
@@ -58,17 +60,17 @@ Examples:
 4. To generate `100M` events to `/tmp/` concurrently using 5 threads
 
     ```
-    bin/generator osge --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadsCount 5
+    bin/generator osge --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadCount 5
     ```
 
 5. To generate `100M` events to `/tmp/` concurrently using 5 threads in 'csv' format
 
     ```
-    bin/generator osge --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadsCount 5 --fileFormat csv
+    bin/generator osge --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadCount 5 --outputFormat csv
     ```
 
 6. To generate `100M` events to `/tmp/` concurrently using 5 threads in 'avro' format
 
     ```
-    bin/generator osge --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadsCount 5 --fileFormat avro
+    bin/generator osge --totalEvents 100000000 --filePath /tmp --fileRollSize 67108864 --threadCount 5 --outputFormat avro
     ```
