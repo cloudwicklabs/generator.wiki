@@ -11,4 +11,4 @@ Mocks Data generated during daily retail operations of a large retail companies 
 | unitSale |  int | Randomly generated sale count for the day (date) (lower limit: 0, upper limit: beginning inventory count for the respective day) |
 
 
-Avro schema are not available for this data format yet (under development)
+Avro schema is not available for this data format yet (under development)
